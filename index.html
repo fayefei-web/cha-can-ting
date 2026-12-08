@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小學中文畢業論文之旅 · 從一間茶餐廳開始</title>
+<style>
+:root{
+  --cream:#FBF3E4;
+  --paper:#FFFDF8;
+  --ink:#2E2A24;
+  --ink-soft:#5E564B;
+  --green:#1E6B58;
+  --green-deep:#14483C;
+  --green-soft:#DDE9E3;
+  --red:#BC4A31;
+  --red-soft:#F6DFD7;
+  --mustard:#E2A63C;
+  --mustard-soft:#FBEDD2;
+  --line:#E2D6C1;
+  --shadow:0 10px 30px rgba(46,42,36,.10);
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 12% 8%, #F7EAD3 0%, transparent 42%),
+    radial-gradient(circle at 88% 92%, #E7EFE9 0%, transparent 40%),
+    var(--cream);
+  color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Hiragino Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.85;
+  letter-spacing:.02em;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+body.dyslexic{letter-spacing:.12em;word-spacing:.18em;line-height:2.05}
+
+/* ===== 頂部導航 ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,243,228,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  max-width:1060px;margin:0 auto;padding:9px 18px 7px;
+  display:grid;grid-template-columns:auto 1fr;gap:7px 14px;align-items:center
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--green-deep);font-size:15px;letter-spacing:.06em;grid-area:1/1}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.nav{display:flex;gap:6px;overflow-x:auto;grid-area:2/1/3/3;padding:2px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink-soft);
+  text-decoration:none;font-size:13.5px;font-weight:600;transition:.18s;
+}
+.nav a:hover{color:var(--green);border-color:var(--green)}
+.nav a.on{background:var(--green);border-color:var(--green);color:#fff}
+.nav a .num{font-size:11px;opacity:.65;font-weight:700}
+.nav a.done::after{content:"✓";font-size:11px;color:var(--mustard);font-weight:900}
+.nav a.on.done::after{color:#FFE3A6}
+.tools{display:flex;gap:6px;grid-area:1/2;justify-self:end;align-self:center}
+.tbtn{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
+  border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:5px;transition:.18s
+}
+.tbtn:hover{border-color:var(--green);color:var(--green)}
+.tbtn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.progress-bar{height:4px;background:var(--green-soft);position:relative;overflow:hidden}
+.progress-bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--mustard),var(--green));transition:width .5s ease}
+
+/* ===== 版面 ===== */
+main{max-width:1060px;margin:0 auto;padding:26px 18px 90px}
+.page{display:none;animation:fade .45s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;
+  background:linear-gradient(160deg,#FFFDF8 0%,#F6EFE1 100%);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:0;
+}
+.hero-art{display:block;width:100%;height:auto}
+.hero-inner{padding:6px 30px 30px}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;background:var(--mustard-soft);
+  color:#8A5A12;border-radius:999px;padding:4px 13px;font-size:12.5px;font-weight:800;letter-spacing:.1em;
+  border:1px dashed #E3BE7B;
+}
+h1{font-size:clamp(26px,4.2vw,40px);line-height:1.35;margin:14px 0 8px;letter-spacing:.03em;color:var(--green-deep);font-weight:900}
+h1 .thin{display:block;font-size:.46em;font-weight:600;color:var(--ink-soft);letter-spacing:.14em;margin-top:10px}
+h2{font-size:clamp(20px,2.6vw,26px);margin:34px 0 10px;color:var(--green-deep);font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:7px;height:22px;border-radius:3px;background:linear-gradient(var(--mustard),var(--red));flex:0 0 auto}
+h3{font-size:18px;margin:20px 0 6px;color:var(--green-deep);font-weight:800}
+p{margin:0 0 14px;color:var(--ink)}
+.lead{font-size:18.5px;line-height:2;color:#3B352D}
+.muted{color:var(--ink-soft);font-size:15px}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;box-shadow:0 4px 16px rgba(46,42,36,.05);margin:16px 0;
+}
+.card.tint{background:linear-gradient(150deg,#FFFDF8,#F7F1E4)}
+.card.green{background:linear-gradient(150deg,#F2F8F4,#E7F0EA);border-color:#CFE0D6}
+.card.mustard{background:linear-gradient(150deg,#FDF6E7,#FBEDD2);border-color:#EBD7B2}
+.grid{display:grid;gap:14px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.g5{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+@media(max-width:760px){.grid.g2,.grid.g3{grid-template-columns:1fr}}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{position:relative;padding-left:22px;margin-bottom:9px;color:var(--ink)}
+ul.clean li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--mustard)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{position:relative;padding:0 0 20px 52px;counter-increment:s}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;
+  background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;box-shadow:0 4px 10px rgba(30,107,88,.25)
+}
+ol.steps li::after{content:"";position:absolute;left:16.5px;top:38px;bottom:4px;width:2px;background:repeating-linear-gradient(var(--line) 0 5px,transparent 5px 10px)}
+ol.steps li:last-child::after{display:none}
+ol.steps b{display:block;color:var(--green-deep);font-size:16.5px;margin-bottom:2px}
+
+/* 語音按鈕 */
+.say{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;cursor:pointer;vertical-align:-4px;margin-left:7px;
+  color:var(--green);font-size:13px;padding:0;transition:.16s;flex:0 0 auto
+}
+.say:hover{background:var(--green);color:#fff;border-color:var(--green);transform:scale(1.08)}
+.say.playing{background:var(--mustard);border-color:var(--mustard);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(226,166,60,.18)}}
+
+/* 任務卡 */
+.task{
+  border:1.5px solid #D9CBB2;border-radius:18px;background:#fff;
+  padding:20px 22px;margin:22px 0;position:relative;transition:.25s
+}
+.task.solved{border-color:#9CC6B2;background:linear-gradient(150deg,#FFFFFF,#F4FAF6)}
+.task-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.task-tag{
+  flex:0 0 auto;font-size:11.5px;font-weight:900;letter-spacing:.08em;
+  background:var(--mustard-soft);color:#8A5A12;border-radius:7px;padding:3px 8px;margin-top:4px
+}
+.task-tag.challenge{background:var(--red-soft);color:#9B3A24}
+.task h3{margin:0;font-size:17.5px}
+.task .hint-line{color:var(--ink-soft);font-size:14.5px;margin:0 0 12px 0}
+.task-solved-badge{display:none;align-items:center;gap:6px;color:var(--green);font-weight:800;font-size:14px;margin-top:8px}
+.task.solved .task-solved-badge{display:inline-flex}
+
+/* 選項 */
+.opts{display:grid;gap:9px;margin-top:6px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  border:1.5px solid var(--line);background:var(--paper);border-radius:13px;
+  padding:11px 14px;font-family:inherit;font-size:16px;color:var(--ink);cursor:pointer;transition:.18s;line-height:1.6
+}
+.opt:hover{border-color:var(--green);background:#F7FBF8}
+.opt .k{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:var(--green-soft);color:var(--green-deep);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:1px
+}
+.opt.good{border-color:#79B69B;background:#EFF8F2}
+.opt.good .k{background:var(--green);color:#fff}
+.opt.bad{border-color:#E0A392;background:#FDF1ED;animation:shake .4s}
+.opt.bad .k{background:var(--red);color:#fff}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{margin-top:9px;font-size:15px;padding:9px 13px;border-radius:11px;display:none;line-height:1.75}
+.fb.show{display:block}
+.fb.ok{background:#EFF8F2;color:#1B5F49;border:1px solid #BEDFCE}
+.fb.no{background:#FDF1ED;color:#93412C;border:1px solid #EFC9BD}
+
+/* 填空 */
+.fill-row{margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px;line-height:2}
+.input{
+  border:none;border-bottom:2px solid var(--mustard);background:#FFFDF4;
+  padding:4px 8px;font-family:inherit;font-size:16px;color:var(--green-deep);font-weight:700;
+  min-width:96px;text-align:center;border-radius:6px 6px 0 0;transition:.2s
+}
+.input:focus{outline:none;background:#FFF6DF;border-bottom-color:var(--green)}
+.input.good{border-bottom-color:#5FA88A;background:#EFF8F2}
+.input.bad{border-bottom-color:var(--red);background:#FDF1ED}
+.btn{
+  border:none;border-radius:999px;padding:9px 20px;font-family:inherit;font-size:15px;font-weight:800;
+  background:var(--green);color:#fff;cursor:pointer;transition:.18s;box-shadow:0 5px 14px rgba(30,107,88,.22);letter-spacing:.04em
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(30,107,88,.28)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green);box-shadow:none}
+.btn.mustard{background:var(--mustard);box-shadow:0 5px 14px rgba(226,166,60,.3);color:#4A3208}
+.btn.small{padding:6px 14px;font-size:13.5px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+/* 分類／排序 */
+.chip{
+  display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--paper);
+  border-radius:12px;padding:10px 14px;font-size:15.5px;cursor:pointer;font-family:inherit;transition:.18s;
+  text-align:left;line-height:1.55;color:var(--ink);max-width:100%
+}
+.chip:hover{border-color:var(--green)}
+.chip.sel{border-color:var(--green);background:#EFF8F2;box-shadow:inset 0 0 0 1px var(--green)}
+.chip.good{border-color:#6FB295;background:#EFF8F2}
+.chip.bad{border-color:#E0A392;background:#FDF1ED;animation:shake .4s}
+.chip .order{width:20px;height:20px;border-radius:50%;background:var(--mustard);color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.classify-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}
+.classify-item:last-child{border-bottom:none}
+.classify-item span.txt{flex:1 1 220px;font-size:15.5px}
+.pick2{display:flex;gap:6px;flex:0 0 auto}
+.pick2 button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:5px 11px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.16s}
+.pick2 button:hover{border-color:var(--green);color:var(--green)}
+.pick2 button.on{background:var(--green);border-color:var(--green);color:#fff}
+.pick2 button.on.bad{background:var(--red);border-color:var(--red)}
+.pick2 button.on.good{background:#4E9C7C;border-color:#4E9C7C}
+
+/* 六何法 */
+.sixw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+@media(max-width:640px){.sixw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sixw button{
+  border:1.5px dashed #CDB994;background:#FFFCF4;border-radius:16px;padding:14px 12px;cursor:pointer;
+  font-family:inherit;text-align:center;transition:.2s;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px
+}
+.sixw button:hover{border-color:var(--green);background:#F4FAF6;transform:translateY(-2px)}
+.sixw button .kk{font-size:20px;font-weight:900;color:var(--green-deep)}
+.sixw button .qq{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.sixw button.revealed{border-style:solid;border-color:#9CC6B2;background:#F3FAF6;text-align:left;align-items:flex-start}
+.sixw button.revealed .qq{color:#1B5F49;font-size:14.5px;font-weight:600}
+
+/* 進度／證書 */
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.badge{
+  display:flex;align-items:center;gap:7px;border:1.5px dashed var(--line);border-radius:999px;
+  padding:6px 14px;font-size:14px;color:#A79B88;background:#fff;font-weight:700
+}
+.badge.got{border-style:solid;border-color:#9CC6B2;background:#F1F8F4;color:var(--green-deep)}
+.badge.got .dot{background:var(--green)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#D9CBB2}
+
+/* 提示框 */
+.tip{
+  border-left:5px solid var(--mustard);background:#FFFCF2;border-radius:0 14px 14px 0;
+  padding:12px 16px;margin:14px 0;font-size:15.5px;color:#5E4A21;line-height:1.8
+}
+.tip b{color:#8A5A12}
+.ict{
+  border-radius:18px;border:1.5px solid #C9DCD2;background:
+    linear-gradient(150deg,#F3F9F6,#E9F2EC);
+  padding:18px 22px;margin:18px 0
+}
+.ict .hd{display:flex;align-items:center;gap:9px;font-weight:900;color:var(--green-deep);font-size:16.5px;margin-bottom:6px}
+.ict .hd svg{width:20px;height:20px}
+.ict ol{margin:8px 0 0;padding-left:20px}
+.ict ol li{margin-bottom:7px;font-size:15.5px;color:#2C4A3F}
+.ict code{background:#DCEAE2;border-radius:5px;padding:1px 6px;font-size:14px;color:#14483C;font-family:ui-monospace,Menlo,monospace}
+
+/* 大型量表／計時 */
+.timer-box{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:10px}
+.timer-num{font-size:40px;font-weight:900;color:var(--green-deep);font-variant-numeric:tabular-nums;letter-spacing:.04em;min-width:120px}
+.avg-out{margin-top:10px;font-size:15.5px;color:var(--green-deep);font-weight:700}
+input.num{width:88px;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-family:inherit;font-size:16px;text-align:center}
+
+/* 頁尾導航 */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:38px;flex-wrap:wrap}
+.pager a{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--green-deep);
+  border:1.5px solid var(--green);border-radius:999px;padding:9px 18px;font-weight:800;font-size:14.5px;background:#fff;transition:.18s
+}
+.pager a:hover{background:var(--green);color:#fff}
+.pager .spacer{flex:1}
+
+/* 完成彈層 */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,140%);
+  background:var(--green-deep);color:#fff;border-radius:999px;padding:11px 24px;
+  font-weight:800;font-size:15px;box-shadow:0 14px 34px rgba(20,72,60,.35);
+  z-index:200;transition:transform .45s cubic-bezier(.2,1.4,.4,1);display:flex;align-items:center;gap:9px;max-width:90vw;visibility:hidden
+}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:190;overflow:hidden}
+.cf{position:absolute;width:9px;height:14px;border-radius:2px;will-change:transform,opacity;animation:fall 1.5s ease-in forwards}
+@keyframes fall{
+  0%{transform:translate3d(0,-20px,0) rotate(0);opacity:1}
+  100%{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:.15}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* 證書 */
+.cert{
+  border:3px double var(--mustard);border-radius:20px;padding:30px;text-align:center;
+  background:radial-gradient(circle at 50% 0%,#FFFDF6,#FBF3E4);position:relative
+}
+.cert h2{justify-content:center;display:block;text-align:center}
+.cert h2::before{display:none}
+.cert .name{border:none;border-bottom:2px solid var(--mustard);background:transparent;font-family:inherit;
+  font-size:22px;font-weight:900;color:var(--green-deep);text-align:center;padding:2px 12px;min-width:180px}
+
+@media print{
+  header,.tools,.pager,.nav,.hero-art{display:none!important}
+  body{background:#fff}
+  .page{display:none!important}
+  .page.on{display:block!important}
+  .card{box-shadow:none}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .hero-inner{padding:4px 18px 22px}
+  .card{padding:18px 16px}
+  .task{padding:16px 14px}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 14h20v9a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z" fill="#1E6B58"/>
+        <path d="M25 16h3a3 3 0 0 1 0 6h-3" fill="none" stroke="#1E6B58" stroke-width="2.4"/>
+        <path d="M8 10c0-2 2-2 2-4M13 10c0-2 2-2 2-4M18 10c0-2 2-2 2-4" stroke="#E2A63C" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <rect x="4" y="27" width="22" height="2.6" rx="1.3" fill="#BC4A31"/>
+      </svg>
+      <span>茶餐廳論文之旅</span>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="tools">
+      <button class="tbtn" id="ttsToggle" title="開啟或關閉語音朗讀">🔊 朗讀</button>
+      <button class="tbtn" id="slowToggle" title="切換慢速朗讀">🐢 慢速</button>
+    </div>
+  </div>
+  <div class="progress-bar"><i id="progFill"></i></div>
+</header>
+
+<main id="app"></main>
+
+<div id="toast"><span id="toastIcon">🎉</span><span id="toastText">完成</span></div>
+<div id="confetti"></div>
+
+<script>
+/* ===== 共用小工具：語音、音效、動畫、儲存 ===== */
+const LS_KEY='cct-thesis-v1';
+const S=Object.assign({done:{},ans:{},pick:null,problem:'',name:'',tts:true,slow:false}, JSON.parse(localStorage.getItem(LS_KEY)||'{}'));
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}}
+
+/* 音效：以 Web Audio 即時合成，無需外部檔案，可直接嵌入 Google Sites */
+let AC=null;
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null} } if(AC.state==='suspended')AC.resume(); return AC; }
+function tone(freq,start,dur,type,vol){
+  const c=ac(); if(!c)return;
+  const o=c.createOscillator(),g=c.createGain();
+  o.type=type||'sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,c.currentTime+start);
+  g.gain.linearRampToValueAtTime(vol||.16,c.currentTime+start+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+start+dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(c.currentTime+start); o.stop(c.currentTime+start+dur+.05);
+}
+function chime(){ [784,988,1319].forEach((f,i)=>tone(f,i*0.09,0.5,'sine',.13)); setTimeout(()=>tone(1568,0,0.55,'triangle',.06),260); }
+function bigChime(){ [659,784,988,1319,1568].forEach((f,i)=>tone(f,i*0.1,0.7,'sine',.12)); }
+function buzz(){ tone(196,0,.16,'sawtooth',.06); tone(165,.1,.2,'sawtooth',.05); }
+function pop(){ tone(1046,0,.12,'triangle',.07); }
+
+let toastTimer=null;
+function toast(msg,icon){
+  const t=document.getElementById('toast');
+  document.getElementById('toastText').textContent=msg;
+  document.getElementById('toastIcon').textContent=icon||'🎉';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+function confetti(n){
+  const box=document.getElementById('confetti');
+  const colors=['#E2A63C','#1E6B58','#BC4A31','#7FB59D','#F0C878','#FFF3DA'];
+  for(let i=0;i<(n||44);i++){
+    const d=document.createElement('div');
+    d.className='cf';
+    d.style.left=(Math.random()*100)+'vw';
+    d.style.top='-20px';
+    d.style.background=colors[Math.floor(Math.random()*colors.length)];
+    d.style.setProperty('--dx',(Math.random()*260-130)+'px');
+    d.style.setProperty('--rot',(Math.random()*900-450)+'deg');
+    d.style.animationDelay=(Math.random()*.35)+'s';
+    d.style.opacity=.9;
+    if(Math.random()>.6){d.style.width='7px';d.style.height='7px';d.style.borderRadius='50%'}
+    box.appendChild(d);
+    setTimeout(()=>d.remove(),2200);
+  }
+}
+
+/* 語音朗讀：粵語優先，找不到就退普通話 */
+let VOICE=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return null;
+  const vs=speechSynthesis.getVoices();
+  const pref=['zh-HK','zh_HK','yue','zh-TW','zh-CN','zh'];
+  for(const p of pref){
+    const v=vs.find(v=>v.lang && v.lang.replace('_','-').toLowerCase().startsWith(p.toLowerCase()));
+    if(v)return v;
+  }
+  return vs[0]||null;
+}
+if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged=()=>{VOICE=pickVoice()}; VOICE=pickVoice(); }
+let speakingBtn=null;
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){toast('此瀏覽器未支援語音朗讀','🔇');return}
+  speechSynthesis.cancel();
+  if(speakingBtn)speakingBtn.classList.remove('playing');
+  if(!text)return;
+  const u=new SpeechSynthesisUtterance(text.replace(/\s+/g,' ').trim());
+  u.voice=VOICE||pickVoice(); u.lang=(u.voice&&u.voice.lang)||'zh-HK';
+  u.rate=S.slow?0.72:0.98; u.pitch=1.02;
+  if(btn){btn.classList.add('playing');speakingBtn=btn;u.onend=()=>{btn.classList.remove('playing');speakingBtn=null}}
+  speechSynthesis.speak(u);
+}
+function sayBtn(text){
+  if(!S.tts)return '';
+  const t=(text||'').replace(/"/g,'&quot;').slice(0,600);
+  return '<button class="say" title="朗讀這段文字" data-say="'+t+'">🔊</button>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-say]');
+  if(b){ const was=b.classList.contains('playing');
+    if(was){speechSynthesis.cancel();b.classList.remove('playing');return}
+    speak(b.getAttribute('data-say'),b); return; }
+  const s=e.target.closest('[data-speak-sel]');
+  if(s){ const el=document.querySelector(s.getAttribute('data-speak-sel')); if(el)speak(el.innerText); }
+});
+
+/* ===== 頁面內容設定 ===== */
+const PAGES=[
+  {id:'home',nav:'歡迎',title:'歡迎'},
+  {id:'quiz',nav:'趣味問答',title:'趣味問答'},
+  {id:'topic',nav:'選研究方向',title:'選研究方向'},
+  {id:'methods',nav:'研究方法',title:'研究方法'},
+  {id:'lit',nav:'文獻研究',title:'文獻研究（必修）',badge:'文獻偵探'},
+  {id:'interview',nav:'訪問',title:'訪問',badge:'訪問達人'},
+  {id:'field',nav:'實地考察',title:'實地考察',badge:'觀察之眼'},
+  {id:'survey',nav:'問卷',title:'問卷調查',badge:'問卷設計師'},
+  {id:'finish',nav:'我的論文',title:'我的論文'}
+];
+const TASK_PAGES=['quiz','topic','lit','interview','field','survey','finish'];
+
+/* ===== SVG 插畫 ===== */
+const ART={
+  shop:`<svg class="hero-art" viewBox="0 0 1000 380" role="img" aria-label="一間香港舊式茶餐廳的門面插畫">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EBD6"/><stop offset="1" stop-color="#EFE3CC"/></linearGradient>
+    <pattern id="tile" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#F3EAD8"/><rect width="13" height="13" fill="#EADFC8"/>
+      <rect x="13" y="13" width="13" height="13" fill="#EADFC8"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="380" fill="url(#sky)"/>
+  <!-- 遠處樓宇 -->
+  <g opacity=".55">
+    <rect x="20" y="90" width="120" height="180" fill="#E3D8C2"/>
+    <rect x="150" y="60" width="90" height="210" fill="#DED2BA"/>
+    <rect x="830" y="70" width="150" height="200" fill="#E3D8C2"/>
+    <g fill="#CFC2A9">
+      <rect x="40" y="110" width="22" height="18"/><rect x="76" y="110" width="22" height="18"/>
+      <rect x="40" y="146" width="22" height="18"/><rect x="76" y="146" width="22" height="18"/>
+      <rect x="170" y="90" width="22" height="18"/><rect x="206" y="90" width="22" height="18"/>
+      <rect x="170" y="126" width="22" height="18"/>
+      <rect x="860" y="100" width="22" height="18"/><rect x="896" y="100" width="22" height="18"/>
+      <rect x="860" y="136" width="22" height="18"/>
+    </g>
+  </g>
+  <!-- 店舖主體 -->
+  <rect x="270" y="120" width="460" height="240" fill="#F7EFE0" stroke="#D9CBB2" stroke-width="2"/>
+  <rect x="270" y="120" width="460" height="240" fill="url(#tile)" opacity=".5"/>
+  <!-- 招牌 -->
+  <rect x="318" y="60" width="364" height="70" rx="8" fill="#1E6B58"/>
+  <rect x="326" y="68" width="348" height="54" rx="5" fill="none" stroke="#E2A63C" stroke-width="2"/>
+  <text x="500" y="108" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC',sans-serif" font-size="42" font-weight="900" fill="#FFF6E2" letter-spacing="10">茶 餐 廳</text>
+  <circle cx="336" cy="95" r="4" fill="#E2A63C"/><circle cx="664" cy="95" r="4" fill="#E2A63C"/>
+  <!-- 雨篷 -->
+  <path d="M286 138h428l-18 34H304z" fill="#BC4A31"/>
+  <g fill="#F7EFE0" opacity=".85">
+    <path d="M330 138h26l-6 34h-26z"/><path d="M410 138h26l-4 34h-26z"/>
+    <path d="M490 138h26l-2 34h-26z"/><path d="M570 138h26l0 34h-26z"/><path d="M650 138h26l2 34h-26z"/>
+  </g>
+  <!-- 玻璃窗 -->
+  <rect x="300" y="192" width="230" height="132" rx="4" fill="#E8F1EC" stroke="#1E6B58" stroke-width="3"/>
+  <line x1="415" y1="192" x2="415" y2="324" stroke="#1E6B58" stroke-width="3"/>
+  <!-- 卡座剪影 -->
+  <g fill="#7FB59D" opacity=".75">
+    <rect x="316" y="268" width="86" height="10" rx="4"/><rect x="316" y="278" width="86" height="34" rx="4"/>
+    <rect x="428" y="268" width="86" height="10" rx="4"/><rect x="428" y="278" width="86" height="34" rx="4"/>
+  </g>
+  <circle cx="359" cy="252" r="13" fill="#4E9C7C" opacity=".8"/>
+  <circle cx="471" cy="252" r="13" fill="#4E9C7C" opacity=".8"/>
+  <!-- 門 -->
+  <rect x="556" y="192" width="120" height="168" rx="4" fill="#F3E3C6" stroke="#1E6B58" stroke-width="3"/>
+  <rect x="566" y="202" width="100" height="76" fill="#E8F1EC" stroke="#1E6B58" stroke-width="2"/>
+  <circle cx="650" cy="284" r="5" fill="#E2A63C"/>
+  <text x="616" y="252" text-anchor="middle" font-size="13" fill="#1E6B58" font-family="sans-serif" font-weight="700">營業中</text>
+  <!-- 招牌菜牌 -->
+  <g font-family="'Noto Sans TC',sans-serif" font-size="12" fill="#8A5A12">
+    <rect x="690" y="196" width="88" height="66" rx="5" fill="#FDF6E7" stroke="#E2A63C" stroke-width="1.5"/>
+    <text x="734" y="216" text-anchor="middle" font-weight="800">今日</text>
+    <text x="734" y="234" text-anchor="middle">菠蘿油</text>
+    <text x="734" y="250" text-anchor="middle">絲襪奶茶</text>
+  </g>
+  <!-- 地面 -->
+  <rect x="0" y="352" width="1000" height="28" fill="#DCCFB6"/>
+  <rect x="0" y="352" width="1000" height="4" fill="#C9B998"/>
+  <!-- 桌子與食物 -->
+  <g>
+    <rect x="770" y="292" width="120" height="8" rx="4" fill="#C08A57"/>
+    <rect x="786" y="300" width="6" height="52" fill="#B07A48"/><rect x="870" y="300" width="6" height="52" fill="#B07A48"/>
+    <!-- 奶茶 -->
+    <path d="M790 258h34l-4 34h-26z" fill="#F0DFC0" stroke="#B07A48" stroke-width="2"/>
+    <path d="M792 268h30l-3 24h-24z" fill="#B9805A"/>
+    <path d="M806 250c0-8 8-8 8-14" stroke="#E2A63C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- 菠蘿包 -->
+    <ellipse cx="856" cy="288" rx="26" ry="14" fill="#D9A04A"/>
+    <ellipse cx="856" cy="284" rx="24" ry="12" fill="#E5B45F"/>
+    <g stroke="#C88B3A" stroke-width="1.4" fill="none">
+      <path d="M838 282h36M842 288h28M848 278v12M864 278v12"/>
+    </g>
+  </g>
+  <!-- 蒸氣 -->
+  <g stroke="#CBBFA8" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round">
+    <path d="M800 246c-6-10 6-14 0-24"/><path d="M812 244c-6-10 6-14 0-24"/>
+  </g>
+  <!-- 貓 -->
+  <g transform="translate(232,300)">
+    <ellipse cx="18" cy="26" rx="22" ry="18" fill="#B8A98E"/>
+    <circle cx="18" cy="8" r="13" fill="#C6B79C"/>
+    <path d="M8 0l-3-10 9 4zM28 0l3-10-9 4z" fill="#C6B79C"/>
+    <circle cx="13" cy="7" r="1.6" fill="#4A4238"/><circle cx="23" cy="7" r="1.6" fill="#4A4238"/>
+    <path d="M16 12h4l-2 2z" fill="#BC4A31"/>
+  </g>
+</svg>`,
+
+  path:`<svg viewBox="0 0 900 300" class="hero-art" role="img" aria-label="四種研究方法的路线圖">
+  <rect width="900" height="300" fill="none"/>
+  <path d="M70 210 C180 210 180 90 300 90 C410 90 420 210 530 210 C640 210 650 96 770 96"
+        fill="none" stroke="#D9C7A6" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <g font-family="'Noto Sans TC',sans-serif" text-anchor="middle">
+    <!-- 1 文獻 -->
+    <circle cx="70" cy="210" r="34" fill="#1E6B58"/>
+    <text x="70" y="217" font-size="26" fill="#FFF6E2">📖</text>
+    <text x="70" y="268" font-size="15" font-weight="800" fill="#14483C">文獻研究</text>
+    <text x="70" y="288" font-size="12" fill="#BC4A31" font-weight="800">必修起點</text>
+    <!-- 2 訪問 -->
+    <circle cx="300" cy="90" r="30" fill="#E2A63C"/>
+    <text x="300" y="99" font-size="24" fill="#fff">🎤</text>
+    <text x="300" y="52" font-size="15" font-weight="800" fill="#8A5A12">訪問</text>
+    <!-- 3 考察 -->
+    <circle cx="530" cy="210" r="30" fill="#7FB59D"/>
+    <text x="530" y="219" font-size="24" fill="#fff">📷</text>
+    <text x="530" y="268" font-size="15" font-weight="800" fill="#14483C">實地考察</text>
+    <!-- 4 問卷 -->
+    <circle cx="770" cy="96" r="30" fill="#BC4A31"/>
+    <text x="770" y="105" font-size="24" fill="#fff">📝</text>
+    <text x="770" y="58" font-size="15" font-weight="800" fill="#9B3A24">問卷調查</text>
+    <text x="450" y="292" font-size="12.5" fill="#8B8073">自選最少一種，配合文獻一起用</text>
+  </g>
+</svg>`,
+
+  iconBook:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h5v16H6a2 2 0 0 0-2 2z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/></svg>`,
+  iconLaptop:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
+  iconMic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>`,
+  iconCam:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>`,
+  iconForm:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>`,
+  iconBulb:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10.5V16H8v-2.5A6 6 0 0 1 12 3z"/></svg>`
+};
+</script>
+<script>
+/* ===== 課程內容（可在此直接改文字） ===== */
+const C={};
+
+/* ---------- 1 歡迎 ---------- */
+C.home={
+  kicker:'第 1 站 · 歡迎',
+  h1:'小學中文畢業論文之旅',
+  sub:'從一間茶餐廳開始',
+  art:'shop',
+  blocks:[
+    {t:'lead',text:'歡迎你。接下來，我們將開啟小學中文畢業論文之旅。起點，是一間我們都很熟悉的茶餐廳。'},
+    {t:'p',text:'茶餐廳不只是一間餐廳。它藏着香港人的早餐、下午茶、趕時間的午餐，也藏着中西文化相遇的故事。你每天經過它，但可能從未認真看過它。這一次，我們就把它當成一個可以研究的「話題」。'},
+    {t:'p',text:'這條路上，有一件人人都要做的事：文獻研究。其餘的路，你可以按自己的興趣選擇。走完之後，你會帶走一份屬於自己的畢業論文。'},
+    {t:'cards3',items:[
+      {icon:'book',h:'你可以自己選路',p:'文獻研究人人都要做，其餘的方法，選你最想試的一兩種，不必全部做。'},
+      {icon:'laptop',h:'每一步都有指引',p:'每一頁都有示範、有練習，也對應你的練習冊。跟著做就好，不用一次做完。'},
+      {icon:'mic',h:'聽不清楚就按喇叭',p:'任何一段文字旁邊的小喇叭，都可以把內容讀給你聽，也可以開慢速。'}
+    ]},
+    {t:'tip',text:'<b>給自己一個小約定：</b>每次只做一頁，做完就按「完成」。七個小印章集滿，你就完成了整個研究旅程。'},
+    {t:'startBtn'}
+  ]
+};
+
+/* ---------- 2 趣味問答 ---------- */
+C.quiz={
+  kicker:'第 2 站 · 趣味問答',
+  h1:'你識幾多？先來熱身',
+  sub:'六條小問題，幫你發現茶餐廳的有趣之處',
+  blocks:[
+    {t:'lead',text:'研究的第一步，不是找資料，而是「覺得有趣」。先看看你對茶餐廳認識多少。答錯不要緊，每題都會告訴你背後的故事。'},
+    {t:'quizset',key:'q',tier:1,title:'茶餐廳小知識大挑戰',hint:'六題全部答對，就可以拿到這一站的印章。',items:[
+      {q:'茶餐廳在四十年代出現之後，於哪個年代走向平民化，成為普羅大眾的日常食肆？',opts:['1950 年代','1960 年代','1970 年代','1980 年代'],ans:0,
+       why:'茶餐廳早於四十年代在香港出現，到五十年代走向平民化，成為街坊日常的「街坊食堂」。'},
+      {q:'「菠蘿包」為甚麼叫菠蘿包？',opts:['因為用菠蘿做餡','因為表面的龜裂紋像菠蘿','因為源自菠蘿園','因為創辦人叫菠蘿'],ans:1,
+       why:'菠蘿包沒有菠蘿。焗好後表面裂開，一格一格的紋理像菠蘿的表皮，所以得名。'},
+      {q:'「奄列」這個名字，來自哪一個英文字？',opts:['Omelette','Orange','Oat','Only'],ans:0,
+       why:'奄列取自英文 Omelette，即是煎蛋捲。茶餐廳把它變成火腿奄列、叉燒奄列，是「西餐中化」的好例子。'},
+      {q:'茶餐廳最典型的特色是甚麼？',opts:['只賣西餐','中西飲食文化交融','只做外賣','全部由連鎖集團經營'],ans:1,
+       why:'茶餐廳把外國食物引入、改良，再融入本地口味，是人類學家吳燕所說的「西餐中化的典範」。'},
+      {q:'「絲襪奶茶」的「絲襪」，指的是甚麼？',opts:['沖茶的人穿絲襪','用來濾茶的布袋，染上茶色後像絲襪','茶葉的品牌名','奶茶杯的設計'],ans:1,
+       why:'沖茶師傅用長布袋反覆拉茶，布袋染成深褐色，看起來像絲襪，於是有了這個名字。'},
+      {q:'如果想研究「茶餐廳的奶茶為何與別不同」，以下哪一種做法最不可靠？',opts:['訪問沖茶師傅','翻查飲食文化書籍','抄一篇沒有作者、沒有出處的網上帖文','實地觀察沖茶過程'],ans:2,
+       why:'研究要能說出資料從哪裏來。沒有作者、沒有出處的帖文，無法核實，也不宜當作研究依據。'}
+    ]},
+    {t:'tip',text:'<b>想一想：</b>六題之中，哪一題最令你意外？那個「意外」，往往就是一篇好論文的起點。'}
+  ]
+};
+
+/* ---------- 3 選研究方向 ---------- */
+C.topic={
+  kicker:'第 3 站 · 選研究方向',
+  h1:'一個話題，五個可以走進去的角度',
+  sub:'同一個茶餐廳，不同的人會看見不同的東西',
+  blocks:[
+    {t:'lead',text:'「茶餐廳」只是話題，不是題目。要把它變成可以研究的題目，先要選一個角度。同一個地方，站在不同位置看，會看見完全不同的東西。'},
+    {t:'pickAngle'},
+    {t:'problem'},
+    {t:'tip',text:'<b>好題目的三個條件：</b>範圍夠小、你真的想知道、找得到資料或找得到人問。太闊的題目，例如「茶餐廳的歷史」，一本書也寫不完；收窄成「菠蘿包怎樣由俄羅斯麵包變成香港的菠蘿油」，就做得到了。'}
+  ]
+};
+
+/* ---------- 4 研究方法總覽 ---------- */
+C.methods={
+  kicker:'第 4 站 · 研究方法',
+  h1:'四條路，一條必修',
+  sub:'文獻研究是每個人都要走的起點',
+  art:'path',
+  blocks:[
+    {t:'lead',text:'研究方法，就是你找答案的方式。不同的問題，適合不同的方法。這一頁讓你看清楚四條路的分別，再決定自己要走哪一條。'},
+    {t:'methodCards'},
+    {t:'tip',text:'<b>老師的小提醒：</b>文獻研究一定要做，因為它幫你搞清楚「別人已經知道了甚麼」。有了這個基礎，你的訪問問題和觀察重點才會問得準、看得深。'}
+  ]
+};
+
+/* ---------- 5 文獻研究 ---------- */
+C.lit={
+  kicker:'第 5 站 · 必修',
+  h1:'文獻研究：做一個會查證的偵探',
+  sub:'別人的研究，是你研究的起點',
+  blocks:[
+    {t:'lead',text:'文獻研究，就是去找已經寫下來的資料：書、新聞、研究文章、博物館介紹。它讓你不用由零開始，也讓你說得出「我的根據是甚麼」。'},
+    {t:'p',text:'這一頁的工作，跟你的練習冊《從文獻中抽取重點並加以整合》完全對應。做完這一頁，練習冊的一至五題也就完成了。'},
+    {t:'steps4',items:[
+      {h:'定關鍵詞',p:'把話題拆成幾個可以搜尋的詞，例如「菠蘿包 起源」、「茶餐廳 中西文化」。'},
+      {h:'找可信來源',p:'優先找有作者、有日期的報道、書籍和機構網站。'},
+      {h:'摘錄重點',p:'只抄跟題目有關的句子，並記下出處。'},
+      {h:'整合成段落',p:'用自己的文字，按「總起句、例子、總結」重新組織。'}
+    ]},
+    {t:'quizset',key:'litq',tier:1,title:'任務一 · 找出對的關鍵詞與可信來源',hint:'三題，全部答對才算完成。',items:[
+      {q:'你想找「菠蘿包為甚麼會有酥皮」的資料，哪一組關鍵詞最有用？',opts:['茶餐廳','菠蘿包 酥皮 起源','香港 美食 好味','麵包'],ans:1,
+       why:'關鍵詞要具體，最好包含「物件」加「想查的部份」。加上「起源」可以收窄範圍。'},
+      {q:'以下哪一個來源，最適合放進畢業論文？',opts:['小紅書上一位網友的留言','香港01 一篇有記者署名、有日期的飲食文化報道','一個沒有作者的麵包店廣告','同學的個人意見'],ans:1,
+       why:'有署名、有日期、有機構的報道，可以追溯、可以核實；廣告和匿名留言都不適合當研究依據。'},
+      {q:'摘錄資料時，以下哪一種做法最好？',opts:['整段照抄，比較完整','只抄關鍵句，並記下網址和日期','只記住大概意思，不寫出處','把幾個網頁的內容混在一起，不記錄來源'],ans:1,
+       why:'摘錄要精簡，而且要留下出處。日後老師問你「這個說法從哪裏來」，你才答得出。'}
+    ]},
+    {t:'fill',key:'litfill1',tier:1,title:'任務二 · 為文章定標題、歸納觀點',
+      hint:'對應練習冊第一、二題。可以按「詞語庫」把詞填進去，也可以自己打字。',
+      bank:['中西飲食文化','引入','改良','融入本地飲食'],
+      rows:[
+        {pre:'一、文章標題：集',blanks:[{a:['中西飲食文化','中西文化','中西飲食']}],post:'於一身的茶餐廳'},
+        {pre:'二、歸納觀點：茶餐廳將外國食物由',blanks:[{a:['引入','引進']}],post:'，到'},
+        {pre:'',blanks:[{a:['改良','改造','改變']}],post:'，最終'},
+        {pre:'',blanks:[{a:['融入本地飲食','融入本地','成為本地文化','融入香港飲食文化']}],post:'，展現出中西飲食文化交融的特色。'}
+      ]},
+    {t:'fill',key:'litfill2',tier:2,title:'任務三 · 摘錄重點：菠蘿包與奄列',
+      hint:'對應練習冊第三題的摘錄表。用簡短詞語填寫，不必寫完整句子。',
+      bank:['俄羅斯圓形麵包','加入牛油','英文 Omelette','加入火腿、叉燒等本地餡料'],
+      rows:[
+        {pre:'菠蘿包 · 起源：原先是',blanks:[{a:['俄羅斯圓形麵包','俄羅斯麵包','俄羅斯']}],post:'，形狀與菠蘿相似。'},
+        {pre:'菠蘿包 · 改良：本地茶餐廳',blanks:[{a:['加入牛油','加牛油','夾入牛油','加入牛油成菠蘿油']}],post:'，成為「菠蘿油」。'},
+        {pre:'奄列 · 起源：取名自',blanks:[{a:['英文 Omelette','Omelette','英文omelette','奄列英文']}],post:'，即煎蛋捲。'},
+        {pre:'奄列 · 改良：',blanks:[{a:['加入火腿、叉燒等本地餡料','加入火腿','加火腿','加入本地餡料','加入火腿叉燒']}],post:'，變成極具港味的茶餐廳早餐。'}
+      ]},
+    {t:'sort',key:'litorder',tier:2,title:'任務四 · 排好段落結構',
+      hint:'對應練習冊第四題。按「總起句、例子、總結」的邏輯，依次點選三張卡。',
+      items:['總起句：茶餐廳展現中西飲食文化交融。','例子：例如菠蘿包，起源自俄羅斯圓形麵包，本地茶餐廳加入牛油，成為菠蘿油；此外，奄列取名自英文 Omelette，再配上火腿、叉燒等本地餡料。','總結：由此可見，茶餐廳把外國食物引入、改良，最終融入本地飲食，成為香港獨有的飲食文化。']},
+    {t:'fill',key:'litlink',tier:2,title:'任務五 · 加上連接詞，讓段落順暢',
+      hint:'對應練習冊第五題。想一想，哪一個連接詞最適合這個位置。',
+      bank:['不僅','更是','例如','此外','由此可見'],
+      rows:[
+        {pre:'茶餐廳',blanks:[{a:['不僅','不但']}],post:'是吃飯的地方，'},
+        {pre:'',blanks:[{a:['更是','也是']}],post:'香港飲食文化的縮影。'},
+        {pre:'',blanks:[{a:['例如','比如']}],post:'菠蘿包就是中西交融的例子；'},
+        {pre:'',blanks:[{a:['此外','另外','再者']}],post:'奄列也加入本地餡料。'},
+        {pre:'',blanks:[{a:['由此可見','可見','總括而言']}],post:'茶餐廳的特色，在於不斷改良與融合。'}
+      ]},
+    {t:'ict',title:'ICT 實操 · 用 Google 文件做一張摘錄表',items:[
+      '開一份新的 Google 文件，標題寫「茶餐廳文獻摘錄」，並在文件最上方寫上你的姓名和班別。',
+      '插入一個 3 欄表格：<code>資料重點</code>、<code>出處（網址或書名）</code>、<code>我的想法</code>。',
+      '在搜尋時加上引號可以找完整詞組，例如 <code>"菠蘿包" 起源</code>；用 <code>Ctrl+F</code>（Mac 用 <code>Cmd+F</code>）在長文章中快速找關鍵詞。',
+      '不想打字？在 Google 文件按「工具 → 語音輸入」，用廣東話把重點讀出來，文字就會自動出現，之後再修飾。',
+      '把文件加到「共享」，設定為「知道連結的人可以查看」，再把連結貼到你的論文大綱裏，老師和同學就能看到你的資料來源。'
+    ]},
+    {t:'tip',text:'<b>給程度較弱的同學：</b>先只做任務一和任務二，已是很實在的一步。任務四、五可以留到下一節，或者和同學一起做。'}
+  ]
+};
+
+/* ---------- 6 訪問 ---------- */
+C.interview={
+  kicker:'第 6 站 · 自選方法',
+  h1:'訪問：把別人的經驗變成你的資料',
+  sub:'一份好的訪問，由一條好的問題開始',
+  blocks:[
+    {t:'lead',text:'訪問最迷人之處，是你會聽到書上沒有寫的東西。伙記說的一句「做了三十年，最記得那個每天來喝一杯的街坊」，往往比任何文章都動人。'},
+    {t:'p',text:'但訪問不是閒聊。要有準備、要問得準、要有禮貌。這一頁陪你把訪問由頭到尾走一次，對應練習冊的《訪問計劃表》與《香港茶餐廳訪問表》。'},
+    {t:'sixw'},
+    {t:'quizset',key:'ivq',tier:1,title:'任務二 · 分辨好問題',hint:'兩題，全部答對才算完成。',items:[
+      {q:'你想知道茶餐廳的生存困難，哪一條問題最好？',opts:['你覺得茶餐廳好唔好？','近年租金和人手方面，你們遇到最大的困難是甚麼？','茶餐廳是不是很辛苦？','你喜歡做茶餐廳嗎？'],ans:1,
+       why:'好問題要具體，讓對方有空間說出真實情況。「好唔好」這類問題，只會換來一個字的答案。'},
+      {q:'受訪者說：「而家生意難做。」你最好的追問是？',opts:['即是怎樣難做？可以舉個例子嗎？','哦，明白。','咁你會不會結業？','我覺得都係租金太貴。'],ans:0,
+       why:'訪問技巧中的「具體化」，就是請對方提供例子。這樣你才會拿到可以寫進論文的細節。'}
+    ]},
+    {t:'sort',key:'ivorder',tier:1,title:'任務三 · 訪問的禮貌流程',
+      hint:'按先後次序點選五張卡，完成後按「檢查」。',
+      items:['有禮貌地問好，並自我介紹','說明訪問目的，並取得錄音同意','每次只問一條問題，細心聆聽','按需要追問，請對方舉例','誠懇地向受訪者致謝']},
+    {t:'check',key:'ivcheck',tier:1,title:'任務四 · 出發前的檢查清單',
+      hint:'對應練習冊《訪問準備工作檢查單》。出門前逐項打勾。',
+      items:['已經聯絡受訪者，確認訪問日期和時間','清楚知道集合時間和地點','已經熟練訪問的問題','準備好計時器和筆記本','錄音設備已準備妥當，並取得受訪者同意']},
+    {t:'ict',title:'ICT 實操 · 錄音、轉文字、整理筆記',items:[
+      '用電話的「語音備忘錄」錄音，錄音前先說一句：「今日是十二月八日，我在某某茶餐廳訪問陳先生。」方便日後整理。',
+      '錄音前必須取得對方同意，並說明錄音只用作學校研究。',
+      '把錄音用「語音轉文字」功能變成文字稿，再貼到 Google 文件，用 <code>Ctrl+F</code> 找出重複出現的關鍵詞。',
+      '在 Google 文件用「建議」模式，請同學幫你圈出有用的句子，兩人一起篩選資料。',
+      '把訪問筆記和錄音連結放在同一個資料夾，命名為「訪問紀錄 · 日期 · 受訪者」。'
+    ]},
+    {t:'tip',text:'<b>安全提醒：</b>訪問一定要有大人陪同，地點選在公開、人多的地方，並事先通知老師和家長。'}
+  ]
+};
+
+/* ---------- 7 實地考察 ---------- */
+C.field={
+  kicker:'第 7 站 · 自選方法',
+  h1:'實地考察：用眼睛收集數據',
+  sub:'觀察說出「是甚麼」，分析說出「為甚麼」',
+  blocks:[
+    {t:'lead',text:'走進茶餐廳，坐下來，安靜看十分鐘。你會發現很多平時看不見的細節：伙記走路的節奏、客人點餐的手勢、牆上褪色的價目牌。'},
+    {t:'p',text:'實地考察的關鍵，是分清楚「觀察」和「分析」。觀察是你看到、數到的事實；分析是你對這個事實的解釋。兩者分得清，你的報告就會有說服力。'},
+    {t:'classify',key:'fdclass',tier:1,title:'任務一 · 這是觀察，還是分析？',
+      hint:'逐句判斷。做錯會即時提示，可以再試。',cats:['觀察（看到的事實）','分析（背後的原因）'],
+      items:[
+        {text:'大部分顧客由入座到離開，平均只有 20 分鐘。',cat:0},
+        {text:'香港人工作時間長，用餐時間有限，所以茶餐廳要「快」。',cat:1},
+        {text:'點餐後平均 6 分鐘就上菜，最快 4 分鐘。',cat:0},
+        {text:'茶餐廳的「快」，其實配合了香港人急促的生活節奏。',cat:1},
+        {text:'十桌客人之中，有七桌在用餐時沒有交談，只是專心進食。',cat:0}
+      ]},
+    {t:'avg',key:'fdavg',tier:2,title:'任務二 · 用數字說話',
+      hint:'記錄三位顧客的用餐時間，再算一算平均。用計算機或心算都可以。'},
+    {t:'quizset',key:'fdq',tier:2,title:'任務三 · 由發現到建議',hint:'兩題，思考怎樣的建議才算「可行」。',items:[
+      {q:'你的發現是「顧客平均等 12 分鐘才能入座」。以下哪一個建議最具體、最可行？',opts:['希望茶餐廳改善一下','建議增設二維碼預點餐，客人到店可直接取餐','叫客人早點來','把餐廳裝修得漂亮一點'],ans:1,
+       why:'好的建議要針對發現，而且要說得出「怎樣做」。'},
+      {q:'以下哪一句最適合放在「分析」部分？',opts:['店內有六張卡座、兩張圓桌。','下午三時有 18 位客人。','卡座設計讓陌生人保持距離，同時又方便伙記一眼看到全場，這是香港擠迫空間裏的相處智慧。','牆上有三塊價目牌。'],ans:2,
+       why:'其餘三項都是觀察到的事實，最後一句才是解釋與分析。'}
+    ]},
+    {t:'ict',title:'ICT 實操 · 拍照、計時、算平均',items:[
+      '拍照前先問一句「可以拍嗎？」。不要拍到客人的臉，可以拍餐牌、地磚、卡座、伙記的手。',
+      '用電話的計時器記錄三位顧客由入座到離開的時間，即時寫在 Google Keep 或記事簿。',
+      '把三個數字輸入 Google 試算表，在空格打 <code>=AVERAGE(B2:B4)</code>，平均數就會自動出現。',
+      '把照片插入 Google 文件，每張照片下面寫一句觀察，例如「卡座之間的距離約 60 厘米」。',
+      '在 Google 地圖搜尋茶餐廳位置，截圖放入報告，說明它為甚麼開在這個位置。'
+    ]},
+    {t:'tip',text:'<b>小技巧：</b>帶一張紙，畫一個簡單的平面圖，標上座位數、通道寬度、收銀位置。一張圖，勝過五百字。'}
+  ]
+};
+
+/* ---------- 8 問卷 ---------- */
+C.survey={
+  kicker:'第 8 站 · 自選方法',
+  h1:'問卷：一次問很多人',
+  sub:'問題設計得好，資料才有用',
+  blocks:[
+    {t:'lead',text:'訪問只能問幾個人，問卷可以問幾十人。如果你想知「同學最喜歡哪一款茶餐廳食物」，問卷就比訪問合適。'},
+    {t:'p',text:'但問卷有一個陷阱：問題問得不好，收回來的資料就沒有用。這一頁幫你避開三個常見錯誤。'},
+    {t:'classify',key:'svclass',tier:1,title:'任務一 · 這條問題可以嗎？',
+      hint:'判斷每條問題是「好問題」還是「需要修改」。',cats:['好問題','需要修改'],
+      items:[
+        {text:'你最喜歡茶餐廳哪一款食物？（只選一項）',cat:0},
+        {text:'你是否同意茶餐廳的奶茶是全香港最好喝的？',cat:1},
+        {text:'你每星期光顧茶餐廳多少次？',cat:0},
+        {text:'你喜歡茶餐廳的食物和氣氛嗎？',cat:1}
+      ]},
+    {t:'quizset',key:'svq',tier:2,title:'任務二 · 找出問題所在',hint:'兩題，看看你能不能說出原因。',items:[
+      {q:'「你是否同意茶餐廳的奶茶是全香港最好喝的？」這條問題有甚麼問題？',opts:['太長','带有引導性，受訪者容易順着你的意思答','太短','沒有問題'],ans:1,
+       why:'這種問法叫引導性問題。改成「你認為茶餐廳的奶茶味道如何？」，加上程度選項，就會客觀得多。'},
+      {q:'「你喜歡茶餐廳的食物和氣氛嗎？」這條問題有甚麼問題？',opts:['一次問了兩件事，答「喜歡」也不知喜歡哪一樣','字數太少','沒有提供選項','太難明白'],ans:0,
+       why:'這叫雙重問題。應該拆成兩題：一題問食物，一題問氣氛。'}
+    ]},
+    {t:'ict',title:'ICT 實操 · 用 Google 表單做一份問卷',items:[
+      '開一張新的 Google 表單，標題寫「茶餐廳意見調查」，第一段說明用途和截止日期。',
+      '多用「單選題」和「線性刻度」，少用「簡答題」，這樣才容易統計。',
+      '開啟「回應」頁面的圖表，Google 會自動把結果畫成圓餅圖和柱狀圖，可以直接截圖放進論文。',
+      '發布後按「傳送」，複製短連結，再產生 QR code 貼在課室壁報上，同學掃一掃就填得到。',
+      '記住：不要收集姓名、電話等個人資料，問卷要匿名。'
+    ]},
+    {t:'tip',text:'<b>設計小口訣：</b>一題一事、不加引導、選項齊全、用詞淺白。'}
+  ]
+};
+
+/* ---------- 9 我的論文 ---------- */
+C.finish={
+  kicker:'第 9 站 · 完成',
+  h1:'把你的發現，寫成一篇論文',
+  sub:'研究走到最後，就是把零散的資料連成一個故事',
+  blocks:[
+    {t:'lead',text:'恭喜你走到這裏。你已經選了角度、找過資料、做過自己的研究。最後一步，是把這些拼在一起。'},
+    {t:'outline'},
+    {t:'tip',text:'<b>最後的提醒：</b>論文不必寫得華麗，最重要的是每一句都有根據。你訪問過的人、你數過的數字、你看過的書，就是你最有力的證據。'},
+    {t:'cert'}
+  ]
+};
+
+/* ===== 互動元件的內容資料 ===== */
+const ANGLES=[
+  {k:'食物與文化',icon:'🥯',q:'菠蘿包、蛋撻、奶茶，怎樣由外國食物變成香港味道？',
+   qs:['菠蘿包的酥皮是怎樣來的？','為甚麼茶餐廳的奶茶要「拉」？','蛋撻為甚麼有牛油皮和酥皮兩種？'],m:'文獻研究 ＋ 訪問'},
+  {k:'人情與服務',icon:'🫖',q:'伙記與街坊之間的默契，是怎樣建立的？',
+   qs:['伙記如何記住熟客的口味？','「快、靚、正」的服務態度是怎樣形成的？','茶餐廳在社區裏扮演甚麼角色？'],m:'訪問 ＋ 實地考察'},
+  {k:'空間與設計',icon:'🪑',q:'卡座、地磚、招牌，在說一個甚麼故事？',
+   qs:['卡座的設計如何影響人與人的距離？','為甚麼茶餐廳愛用綠白格子地磚？','招牌字體有甚麼特色？'],m:'實地考察 ＋ 文獻研究'},
+  {k:'營運與挑戰',icon:'📉',q:'租金、人手、連鎖店，茶餐廳怎樣走下去？',
+   qs:['茶餐廳近十年面對最大的困難是甚麼？','老店結業對社區有甚麼影響？','茶餐廳可以怎樣轉型？'],m:'訪問 ＋ 問卷'},
+  {k:'語言與招牌',icon:'🈶',q:'餐牌上的「飛沙走奶」，是甚麼意思？',
+   qs:['茶餐廳術語是怎樣形成的？','這些術語反映了甚麼生活節奏？','新一代還聽得懂這些術語嗎？'],m:'文獻研究 ＋ 問卷'}
+];
+</script>
+<script>
+/* ===== 工具 ===== */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[\s，。、；：！？,.;:!?「」『』（）()"'·\-—]/g,'')
+    .replace(/臺/g,'台');
+}
+function hit(input,accepted){
+  const v=norm(input);
+  if(!v)return false;
+  return accepted.some(a=>norm(a)===v) || accepted.some(a=>norm(a).length>=2 && v.includes(norm(a)));
+}
+const BLOCKMAP={};
+let LAST_INPUT=null;
+document.addEventListener('focusin',e=>{ if(e.target.classList&&e.target.classList.contains('input'))LAST_INPUT=e.target; });
+
+/* ===== 完成判定 ===== */
+function keyOf(pid,idx){return pid+'-'+idx}
+function solved(pid,idx){return !!S.ans['S:'+keyOf(pid,idx)]}
+function markSolved(pid,idx,quiet){
+  if(solved(pid,idx))return;
+  S.ans['S:'+keyOf(pid,idx)]=1; save();
+  const el=document.getElementById('task-'+keyOf(pid,idx));
+  if(el)el.classList.add('solved');
+  if(!quiet){chime();confetti(26);pop()}
+  checkPage(pid);
+}
+function checkPage(pid){
+  if(S.done[pid])return;
+  const wrap=document.getElementById('p-'+pid);
+  if(!wrap)return;
+  const tasks=wrap.querySelectorAll('.task');
+  if(!tasks.length)return;
+  let all=true;
+  tasks.forEach(t=>{if(!t.classList.contains('solved'))all=false});
+  if(!all)return;
+  S.done[pid]=1; save();
+  const pg=PAGES.find(p=>p.id===pid);
+  bigChime(); confetti(70);
+  toast('完成「'+(pg&&pg.title||'')+'」'+(pg&&pg.badge?'　取得「'+pg.badge+'」印章':''),'🏅');
+  updateNav(); updateProgress();
+}
+function updateProgress(){
+  const total=TASK_PAGES.length;
+  const got=TASK_PAGES.filter(p=>S.done[p]).length;
+  document.getElementById('progFill').style.width=(got/total*100)+'%';
+}
+
+/* ===== 各類型任務的渲染 ===== */
+function taskShell(pid,idx,b,inner){
+  const id='task-'+keyOf(pid,idx);
+  const isDone=solved(pid,idx);
+  const tier=b.tier===2?'<span class="task-tag challenge">挑戰</span>':'<span class="task-tag">基礎</span>';
+  return `<div class="task ${isDone?'solved':''}" id="${id}" data-pid="${pid}" data-idx="${idx}">
+    <div class="task-head">${tier}<h3>${esc(b.title||'')}${b.text?'':''}${sayBtn(b.title)}</h3></div>
+    ${b.hint?'<p class="hint-line">'+b.hint+'</p>':''}
+    ${inner}
+    <span class="task-solved-badge">✓ 已完成</span>
+  </div>`;
+}
+function renderBlock(pid,idx,b){
+  BLOCKMAP[keyOf(pid,idx)]=b;
+  switch(b.t){
+    case 'lead': return `<p class="lead">${b.text}${sayBtn(strip(b.text))}</p>`;
+    case 'h': return `<h3>${b.text}</h3>`;
+    case 'p': return `<p>${b.text}${sayBtn(strip(b.text))}</p>`;
+    case 'tip': return `<div class="tip">${b.text}</div>`;
+    case 'cards3': return `<div class="grid g3" style="margin:18px 0">
+      ${b.items.map(i=>`<div class="card" style="margin:0">
+        <div style="color:var(--green);width:26px;height:26px;margin-bottom:6px">${ART[i.icon==='book'?'iconBook':i.icon==='laptop'?'iconLaptop':'iconMic']}</div>
+        <b style="color:var(--green-deep);font-size:16px">${i.h}</b>
+        <p class="muted" style="margin:4px 0 0">${i.p}${sayBtn(i.h+'。'+i.p)}</p></div>`).join('')}
+    </div>`;
+    case 'steps4': return `<ol class="steps">${b.items.map(i=>`<li><b>${i.h}</b>${i.p}${sayBtn(i.h+'。'+i.p)}</li>`).join('')}</ol>`;
+    case 'ict': return `<div class="ict"><div class="hd">${ART.iconLaptop}<span>${b.title}${sayBtn(b.title)}</span></div>
+      <ol>${b.items.map(i=>`<li>${i}</li>`).join('')}</ol></div>`;
+    case 'startBtn': return `<div class="btn-row" style="margin-top:22px"><a class="btn" href="#quiz" style="text-decoration:none">開始旅程 →</a>
+      <a class="btn ghost" href="#methods" style="text-decoration:none">先看四條路</a></div>`;
+    case 'quizset': return renderQuiz(pid,idx,b);
+    case 'fill': return renderFill(pid,idx,b);
+    case 'sort': return renderSort(pid,idx,b);
+    case 'classify': return renderClassify(pid,idx,b);
+    case 'check': return renderCheck(pid,idx,b);
+    case 'sixw': return renderSixW(pid,idx,b);
+    case 'pickAngle': return renderAngles(pid,idx,b);
+    case 'problem': return renderProblem(pid,idx,b);
+    case 'avg': return renderAvg(pid,idx,b);
+    case 'methodCards': return renderMethodCards();
+    case 'outline': return renderOutline(pid,idx,b);
+    case 'cert': return renderCert();
+    default: return '';
+  }
+}
+function strip(html){const d=document.createElement('div');d.innerHTML=html;return d.textContent}
+
+function renderQuiz(pid,idx,b){
+  const inner=`<div class="opts-wrap">${b.items.map((it,qi)=>{
+    const done=S.ans[keyOf(pid,idx)+'#'+qi];
+    return `<div class="qitem" data-qi="${qi}" style="margin:0 0 20px">
+      <div style="font-weight:700;font-size:16px;margin-bottom:8px">${qi+1}. ${esc(it.q)}${sayBtn(it.q)}</div>
+      <div class="opts">${it.opts.map((o,oi)=>`<button class="opt ${done&&oi===it.ans?'good':''}" data-oi="${oi}"><span class="k">${'ABCD'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="fb ${done?'show ok':''}" data-fb>${done?'✓ '+esc(it.why):''}</div>
+    </div>`}).join('')}</div>`;
+  return taskShell(pid,idx,b,inner);
+}
+function renderFill(pid,idx,b){
+  const bank=b.bank?`<div style="margin:10px 0 4px"><span class="muted" style="font-size:13.5px">詞語庫（點一下即可填入）：</span><div class="btn-row" style="margin-top:6px">${b.bank.map(w=>`<button class="chip bank" data-w="${esc(w)}" style="padding:5px 12px;font-size:14px">${esc(w)}</button>`).join('')}</div></div>`:'';
+  const rows=b.rows.map((r,ri)=>`<div class="fill-row">${r.pre?`<span>${r.pre}</span>`:''}
+     ${r.blanks.map((bl,bi)=>`<input class="input" data-ac="${esc(JSON.stringify(bl.a))}" style="min-width:${Math.max(88,Math.min(210,bl.a[0].length*20))}px" placeholder="填一填">`).join('')}
+     ${r.post?`<span>${r.post}</span>`:''}</div>`).join('');
+  return taskShell(pid,idx,b,bank+rows+`<div class="btn-row"><button class="btn small" data-check>檢查答案</button><button class="btn small ghost" data-hint>看提示</button></div><div class="fb" data-fb></div>`);
+}
+function renderSort(pid,idx,b){
+  const order=b.items.map((_,i)=>i);
+  const disp=order.slice().sort(()=>Math.random()-.5);
+  return taskShell(pid,idx,b,
+    `<div class="btn-row" data-pool style="gap:10px;align-items:stretch">
+      ${disp.map(i=>`<button class="chip" data-orig="${i}" style="max-width:100%"><span class="order" style="display:none"></span><span>${esc(b.items[i])}</span></button>`).join('')}
+     </div>
+     <div class="btn-row"><button class="btn small" data-check>檢查次序</button><button class="btn small ghost" data-reset>重新排</button></div>
+     <div class="fb" data-fb></div>`);
+}
+function renderClassify(pid,idx,b){
+  return taskShell(pid,idx,b,
+    `<div data-list>${b.items.map((it,i)=>{
+      const got=S.ans[keyOf(pid,idx)+'#'+i];
+      return `<div class="classify-item" data-i="${i}">
+        <span class="txt">${esc(it.text)}${sayBtn(it.text)}</span>
+        <span class="pick2">${b.cats.map((c,ci)=>`<button data-cat="${ci}" class="${got&&ci===it.cat?'on good':''}">${esc(c)}</button>`).join('')}</span>
+      </div>`}).join('')}</div>
+     <div class="fb" data-fb></div>`);
+}
+function renderCheck(pid,idx,b){
+  return taskShell(pid,idx,b,
+    `<div data-list style="margin-top:6px">${b.items.map((it,i)=>{
+      const on=(S.ans[keyOf(pid,idx)]||[]).includes(i);
+      return `<label class="classify-item" style="cursor:pointer;justify-content:flex-start;gap:12px">
+        <input type="checkbox" data-i="${i}" ${on?'checked':''} style="width:19px;height:19px;accent-color:#1E6B58;flex:0 0 auto">
+        <span class="txt">${esc(it)}</span></label>`}).join('')}</div>`);
+}
+function renderSixW(pid,idx,b){
+  const data=[
+    {k:'何時',q:'茶餐廳最忙碌是哪個時段？早上、下午茶，還是夜晚？'},
+    {k:'何人',q:'最常來的客人是誰？街坊、上班族，還是學生？'},
+    {k:'何地',q:'茶餐廳開在甚麼位置？為甚麼選這個舖位？'},
+    {k:'何事',q:'茶餐廳最有名的食物是甚麼？為甚麼出名？'},
+    {k:'為何',q:'為甚麼你會選擇經營茶餐廳？'},
+    {k:'如何',q:'你們怎樣在繁忙時間保持出餐速度？'}
+  ];
+  const got=S.ans[keyOf(pid,idx)]||[];
+  return taskShell(pid,idx,b!=='undefined'?Object.assign({},b,{title:'任務一 · 用六何法生出訪問問題',hint:'點開六個方位，看看每一格可以問出甚麼問題。六格都看過，就會完成。'}):b,
+    `<div class="sixw">${data.map((d,i)=>`<button data-i="${i}" class="${got.includes(i)?'revealed':''}">
+       <span class="kk">${d.k}</span>
+       <span class="qq">${got.includes(i)?esc(d.q):'點一下看示範問題'}</span></button>`).join('')}</div>`);
+}
+function renderAngles(pid,idx,b){
+  return taskShell(pid,idx,{title:'任務一 · 選一個你最想走進去的角度',hint:'五個角度，選一個。之後所有資料搜集，都以這個角度為中心。',tier:1},
+    `<div class="grid g5" style="margin-top:6px">${ANGLES.map((a,i)=>`
+      <button class="card angle ${S.pick===i?'picked':''}" data-i="${i}" style="margin:0;text-align:left;cursor:pointer;border:2px solid ${S.pick===i?'var(--green)':'var(--line)'};background:${S.pick===i?'#F1F8F4':'var(--paper)'};font-family:inherit">
+        <div style="font-size:26px;line-height:1">${a.icon}</div>
+        <b style="display:block;margin:6px 0 4px;color:var(--green-deep);font-size:16px">${a.k}</b>
+        <span style="font-size:14px;color:var(--ink-soft);line-height:1.6;display:block">${a.q}</span>
+        <span style="display:inline-block;margin-top:8px;font-size:12px;color:#8A5A12;background:var(--mustard-soft);border-radius:6px;padding:2px 8px">適合：${a.m}</span>
+      </button>`).join('')}</div>
+     <div class="card green" id="angleSuggest" style="display:${S.pick!==null&&S.pick!==undefined?'block':'none'};margin-top:16px">
+       <b style="color:var(--green-deep)">這個角度，可以問這些問題：</b>
+       <ul class="clean" style="margin-top:8px" id="angleQs"></ul>
+     </div>`);
+}
+function renderProblem(pid,idx,b){
+  return taskShell(pid,idx,{title:'任務二 · 寫下你的研究問題',hint:'用三句話，把想法變成可以研究的問題。寫滿三句就會完成。',tier:1},
+    `<div class="card tint" style="margin-top:6px;font-size:15.5px;line-height:2">
+      <div>我最有興趣的是 <span style="color:var(--green);font-weight:800">＿＿＿＿＿＿</span> 這個角度。</div>
+      <div>我想知道 <span style="color:var(--green);font-weight:800">＿＿＿＿＿＿</span>。</div>
+      <div>我打算用 <span style="color:var(--green);font-weight:800">＿＿＿＿＿＿</span> 的方法來找答案。</div>
+    </div>
+    <textarea class="input" id="problemBox" data-save="problem" placeholder="例如：我最有興趣的是「食物與文化」這個角度。我想知道菠蘿包的酥皮為甚麼會裂成一格一格。我打算用文獻研究，再加一次訪問。" style="width:100%;min-width:0;text-align:left;border:1.5px solid var(--line);border-radius:12px;min-height:110px;padding:12px 14px;font-weight:500;line-height:1.8;margin-top:10px">${esc(S.problem||'')}</textarea>
+    <div class="btn-row"><button class="btn small" data-savebtn>儲存我的問題</button></div>`);
+}
+function renderAvg(pid,idx,b){
+  return taskShell(pid,idx,b,
+    `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0">
+      <span>顧客一 <input class="num" type="number" data-n="0" min="1" max="180"> 分鐘</span>
+      <span>顧客二 <input class="num" type="number" data-n="1" min="1" max="180"> 分鐘</span>
+      <span>顧客三 <input class="num" type="number" data-n="2" min="1" max="180"> 分鐘</span>
+     </div>
+     <div class="btn-row"><button class="btn small" data-calc>計算平均</button></div>
+     <div class="avg-out" data-out></div>`);
+}
+function renderOutline(pid,idx,b){
+  const o=S.outline||{};
+  const fields=[['title','論文題目','例：集中西飲食文化於一身的茶餐廳'],['intro','引言','為甚麼想研究這個題目'],['lit','文獻重點','別人已經知道了甚麼'],['method','我的方法','用了文獻、訪問、考察還是問卷'],['find','發現與分析','我看到甚麼，我怎樣解釋'],['sug','建議','可以怎樣做得更好']];
+  return taskShell(pid,idx,{title:'任務 · 填寫論文大綱',hint:'不必寫長，每格一兩句就夠。填好四格，就會完成。',tier:1},
+    `<div class="grid" style="gap:12px;margin-top:6px">${fields.map(f=>`
+      <label style="display:block"><b style="font-size:15px;color:var(--green-deep)">${f[1]}</b>
+      <span class="muted" style="font-size:13px;margin-left:6px">${f[2]}</span>
+      <input class="input" data-o="${f[0]}" value="${esc(o[f[0]]||'')}" placeholder="寫一兩句" style="display:block;width:100%;min-width:0;text-align:left;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:500"></label>`).join('')}</div>
+     <div class="btn-row"><button class="btn small" data-osave>儲存大綱</button><button class="btn small ghost" data-oprint>列印我的論文計劃</button></div>`);
+}
+function renderCert(){
+  const name=S.name||'';
+  const got=TASK_PAGES.filter(p=>S.done[p]).length;
+  return `<div class="cert" style="margin-top:26px">
+    <div class="kicker">畢業論文之旅 · 完成證書</div>
+    <h2 style="margin:12px 0 4px">研究員證書</h2>
+    <p class="muted" style="margin-bottom:2px">謹此證明</p>
+    <div><input class="name" id="certName" value="${esc(name)}" placeholder="寫上你的名字"></div>
+    <p style="margin-top:14px">已完成 <b style="color:var(--green);font-size:20px">${got}</b> / ${TASK_PAGES.length} 個研究任務，<br>並以茶餐廳為題，完成了一次小學中文畢業論文研究。</p>
+    <div class="badges" style="justify-content:center;margin-top:14px">
+      ${PAGES.filter(p=>p.badge).map(p=>`<span class="badge ${S.done[p.id]?'got':''}"><span class="dot"></span>${p.badge}</span>`).join('')}
+    </div>
+    <div class="btn-row" style="justify-content:center;margin-top:18px">
+      <button class="btn" data-print>列印 / 儲存為 PDF</button>
+      <button class="btn ghost" data-reset-all>重新開始</button>
+    </div>
+  </div>`;
+}
+function renderMethodCards(){
+  const m=[
+    {i:'iconBook',k:'文獻研究',tag:'必修',c:'green',p:'看書、看新聞、看研究文章，找出別人已經知道的答案。',fit:'適合：歷史、起源、文化意義',pg:'練習冊：從文獻中抽取重點並加以整合'},
+    {i:'iconMic',k:'訪問',tag:'自選',p:'面對面問一位有經驗的人，聽他說故事。',fit:'適合：親身經歷、行業困難、人情故事',pg:'練習冊：訪問計劃表、香港茶餐廳訪問表'},
+    {i:'iconCam',k:'實地考察',tag:'自選',p:'親自到現場觀察、記錄、拍照、數數字。',fit:'適合：空間、流程、顧客行為',pg:'練習冊：實地考察報告（觀察、分析、建議）'},
+    {i:'iconForm',k:'問卷調查',tag:'自選',p:'用一份表單，一次問很多人。',fit:'適合：喜好、習慣、普遍看法',pg:'配合 Google 表單使用'}
+  ];
+  return `<div class="grid g2" style="margin-top:18px">${m.map(x=>`
+    <div class="card ${x.c==='green'?'green':''}" style="margin:0">
+      <div style="display:flex;align-items:center;gap:9px;color:var(--green-deep)">
+        <span style="width:24px;height:24px">${ART[x.i]}</span>
+        <b style="font-size:17px">${x.k}</b>
+        <span style="font-size:11.5px;font-weight:900;letter-spacing:.08em;background:${x.tag==='必修'?'#BC4A31':'#E2A63C'};color:#fff;border-radius:6px;padding:1px 7px">${x.tag}</span>
+      </div>
+      <p style="margin:8px 0 4px;font-size:15.5px">${x.p}</p>
+      <p class="muted" style="font-size:13.5px;margin:0">${x.fit}</p>
+      <p class="muted" style="font-size:13px;margin:6px 0 0">📎 ${x.pg}</p>
+    </div>`).join('')}</div>
+     <div class="btn-row" style="margin-top:18px">
+       <a class="btn" href="#lit" style="text-decoration:none">由文獻研究開始 →</a>
+       <a class="btn ghost" href="#interview" style="text-decoration:none">看訪問</a>
+       <a class="btn ghost" href="#field" style="text-decoration:none">看實地考察</a>
+       <a class="btn ghost" href="#survey" style="text-decoration:none">看問卷</a>
+     </div>`;
+}
+</script>
+<script>
+/* ===== 導航 ===== */
+function buildNav(){
+  const nav=document.getElementById('nav');
+  nav.innerHTML=PAGES.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}"><span class="num">${i+1}</span>${p.nav}</a>`).join('');
+  updateNav();
+}
+function updateNav(){
+  document.querySelectorAll('#nav a').forEach(a=>{
+    const id=a.getAttribute('data-id');
+    a.classList.toggle('on',('#'+(location.hash||'#home').slice(1))===('#'+id));
+    a.classList.toggle('done',!!S.done[id]);
+  });
+  updateProgress();
+}
+
+/* ===== 頁面渲染 ===== */
+function render(){
+  let pid=(location.hash||'#home').replace('#','');
+  if(!C[pid])pid='home';
+  const page=C[pid];
+  const idxP=PAGES.findIndex(p=>p.id===pid);
+  const prev=PAGES[idxP-1], next=PAGES[idxP+1];
+  const wrap=document.getElementById('app');
+
+  let h=`<section class="page on" id="p-${pid}">
+    <div class="kicker">${esc(page.kicker||'')}</div>
+    <h1 style="font-size:clamp(23px,3.4vw,32px);margin-top:12px">${esc(page.h1||'')}${page.sub?`<span class="thin">${esc(page.sub)}</span>`:''}</h1>
+    <div class="btn-row" style="margin:10px 0 4px">
+      <button class="tbtn" data-speak-sel="#p-${pid}">🔊 朗讀這一頁</button>
+      <a class="tbtn" href="#methods" style="text-decoration:none">🗺️ 看研究地圖</a>
+    </div>`;
+  if(page.art)h+=ART[page.art];
+  h+='<div class="page-body">';
+  (page.blocks||[]).forEach((b,i)=>{h+=renderBlock(pid,i,b)});
+  h+='</div>';
+  h+=`<div class="pager">
+      ${prev?`<a href="#${prev.id}">← ${prev.nav}</a>`:'<span></span>'}
+      <span class="spacer"></span>
+      ${next?`<a href="#${next.id}">${next.nav} →</a>`:'<a href="#home">回到開首</a>'}
+    </div></section>`;
+  wrap.innerHTML=h;
+  wire(pid);
+  updateNav();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ===== 互動接線 ===== */
+function wire(pid){
+  const root=document.getElementById('p-'+pid);
+  if(!root)return;
+
+  root.querySelectorAll('.task').forEach(tEl=>{
+    const idx=Number(tEl.getAttribute('data-idx'));
+    const b=BLOCKMAP[keyOf(pid,idx)];
+    if(!b)return;
+    const key=keyOf(pid,idx);
+
+    /* --- 選擇題 --- */
+    if(b.t==='quizset'){
+      tEl.querySelectorAll('.qitem').forEach(qEl=>{
+        const qi=Number(qEl.getAttribute('data-qi'));
+        const it=b.items[qi];
+        const fb=qEl.querySelector('[data-fb]');
+        qEl.querySelectorAll('.opt').forEach(btn=>{
+          btn.addEventListener('click',()=>{
+            if(S.ans[key+'#'+qi])return;
+            const oi=Number(btn.getAttribute('data-oi'));
+            if(oi===it.ans){
+              btn.classList.add('good');pop();
+              fb.className='fb show ok';fb.innerHTML='✓ '+esc(it.why);
+              S.ans[key+'#'+qi]=1;save();
+              qEl.querySelectorAll('.opt').forEach(x=>{if(x!==btn)x.disabled=true});
+              if(b.items.every((_,k)=>S.ans[key+'#'+k]))markSolved(pid,idx);
+            }else{
+              btn.classList.add('bad');buzz();
+              fb.className='fb show no';fb.textContent='再想一想。留意題目問的是「最適合」還是「最不可靠」，也可以按喇叭聽一次題目。';
+              setTimeout(()=>btn.classList.remove('bad'),700);
+            }
+          });
+        });
+      });
+      return;
+    }
+
+    /* --- 填空 --- */
+    if(b.t==='fill'){
+      const inputs=[...tEl.querySelectorAll('.input')];
+      tEl.querySelectorAll('.bank').forEach(w=>{
+        w.addEventListener('click',()=>{
+          let target=LAST_INPUT&&tEl.contains(LAST_INPUT)?LAST_INPUT:null;
+          if(!target||target.value.trim())target=inputs.find(i=>!i.value.trim())||null;
+          if(!target)target=inputs[0];
+          target.value=w.getAttribute('data-w');
+          target.classList.remove('bad');target.focus();
+          pop();
+        });
+      });
+      const fb=tEl.querySelector('[data-fb]');
+      tEl.querySelector('[data-check]').addEventListener('click',()=>{
+        let bad=0;
+        inputs.forEach(i=>{
+          const ac=JSON.parse(i.getAttribute('data-ac'));
+          const ok=hit(i.value,ac);
+          i.classList.toggle('good',ok);i.classList.toggle('bad',!ok);
+          if(!ok)bad++;
+        });
+        if(bad===0){
+          fb.className='fb show ok';fb.textContent='✓ 全部正確，這一部分整理得很好。';
+          markSolved(pid,idx);
+        }else{
+          fb.className='fb show no';fb.textContent='還有 '+bad+' 個空格要再看看。可以按上面的詞語庫，或回到文章裏找線索。';
+          buzz();
+        }
+      });
+      const hb=tEl.querySelector('[data-hint]');
+      if(hb)hb.addEventListener('click',()=>{
+        fb.className='fb show';fb.style.background='#FFFCF2';fb.style.border='1px solid #EBD7B2';fb.style.color='#5E4A21';
+        fb.textContent='提示：先想「起源」是本來的样子，「改良」是茶餐廳後來加了甚麼。詞語庫裏的詞，多數可以直接用。';
+      });
+      return;
+    }
+
+    /* --- 排序 --- */
+    if(b.t==='sort'){
+      const pool=tEl.querySelector('[data-pool]');
+      let picked=[];
+      const chips=[...pool.querySelectorAll('.chip')];
+      const fb=tEl.querySelector('[data-fb]');
+      chips.forEach(c=>{
+        c.addEventListener('click',()=>{
+          if(c.classList.contains('sel'))return;
+          picked.push(Number(c.getAttribute('data-orig')));
+          c.classList.add('sel');
+          c.querySelector('.order').style.display='flex';
+          c.querySelector('.order').textContent=picked.length;
+          pop();
+        });
+      });
+      tEl.querySelector('[data-reset]').addEventListener('click',()=>{
+        picked=[];chips.forEach(c=>{c.classList.remove('sel','good','bad');c.querySelector('.order').style.display='none'});
+        fb.className='fb';
+      });
+      tEl.querySelector('[data-check]').addEventListener('click',()=>{
+        if(picked.length<b.items.length){fb.className='fb show no';fb.textContent='還有卡片未排，先把三張卡都點一次。';buzz();return}
+        const ok=picked.every((v,i)=>v===i);
+        chips.forEach(c=>c.classList.add(ok?'good':'bad'));
+        if(ok){fb.className='fb show ok';fb.textContent='✓ 次序正確：先總起，再舉例，最後總結。';markSolved(pid,idx);}
+        else{
+          fb.className='fb show no';fb.textContent='次序未對。想一想：哪一句是整段的方向？哪一句是最後的結論？';
+          buzz();
+          setTimeout(()=>{
+            picked=[];chips.forEach(c=>{c.classList.remove('sel','good','bad');c.querySelector('.order').style.display='none'});
+          },1100);
+        }
+      });
+      return;
+    }
+
+    /* --- 分類 --- */
+    if(b.t==='classify'){
+      const rows=[...tEl.querySelectorAll('.classify-item')];
+      const fb=tEl.querySelector('[data-fb]');
+      rows.forEach((row,ri)=>{
+        const item=b.items[ri];
+        row.querySelectorAll('[data-cat]').forEach(btn=>{
+          btn.addEventListener('click',()=>{
+            if(S.ans[key+'#'+ri])return;
+            const ci=Number(btn.getAttribute('data-cat'));
+            if(ci===item.cat){
+              btn.classList.add('on','good');pop();
+              row.querySelectorAll('[data-cat]').forEach(x=>{if(x!==btn)x.disabled=true});
+              S.ans[key+'#'+ri]=1;save();
+              if(b.items.every((_,k)=>S.ans[key+'#'+k]))markSolved(pid,idx);
+            }else{
+              btn.classList.add('on','bad');buzz();
+              fb.className='fb show no';fb.textContent='這一句再想想。問自己：這句話是「我看到的」，還是「我解釋的」？';
+              setTimeout(()=>btn.classList.remove('on','bad'),700);
+            }
+          });
+        });
+      });
+      return;
+    }
+
+    /* --- 檢查清單 --- */
+    if(b.t==='check'){
+      const boxes=[...tEl.querySelectorAll('input[type=checkbox]')];
+      boxes.forEach(bx=>{
+        bx.addEventListener('change',()=>{
+          const arr=boxes.filter(x=>x.checked).map(x=>Number(x.getAttribute('data-i')));
+          S.ans[key]=arr;save();
+          if(arr.length===b.items.length)markSolved(pid,idx);
+        });
+      });
+      return;
+    }
+
+    /* --- 六何法 --- */
+    if(b.t==='sixw'){
+      const btns=[...tEl.querySelectorAll('.sixw button')];
+      btns.forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const i=Number(btn.getAttribute('data-i'));
+          let arr=S.ans[key]||[];
+          if(arr.includes(i))return;
+          arr=arr.concat(i);S.ans[key]=arr;save();pop();
+          const q=btn.querySelector('.qq');
+          const samples=['茶餐廳最忙碌是哪個時段？早上、下午茶，還是夜晚？','最常來的客人是誰？街坊、上班族，還是學生？','茶餐廳開在甚麼位置？為甚麼選這個舖位？','茶餐廳最有名的食物是甚麼？為甚麼出名？','為甚麼你會選擇經營茶餐廳？','你們怎樣在繁忙時間保持出餐速度？'];
+          q.textContent=samples[i]||'';
+          btn.classList.add('revealed');
+          if(arr.length===6)markSolved(pid,idx);
+        });
+      });
+      return;
+    }
+
+    /* --- 選角度 --- */
+    if(b.t==='pickAngle'){
+      tEl.querySelectorAll('.angle').forEach(card=>{
+        card.addEventListener('click',()=>{
+          const i=Number(card.getAttribute('data-i'));
+          S.pick=i;save();
+          tEl.querySelectorAll('.angle').forEach((c,k)=>{
+            const on=k===i;
+            c.classList.toggle('picked',on);
+            c.style.border='2px solid '+(on?'var(--green)':'var(--line)');
+            c.style.background=on?'#F1F8F4':'var(--paper)';
+          });
+          const box=tEl.querySelector('#angleSuggest');
+          const ul=tEl.querySelector('#angleQs');
+          box.style.display='block';
+          ul.innerHTML=ANGLES[i].qs.map(q=>`<li>${esc(q)}${sayBtn(q)}</li>`).join('')
+            +`<li style="color:var(--mustard);background:none">研究提示：這個角度適合用「${ANGLES[i].m}」。</li>`;
+          pop();
+          markSolved(pid,idx);
+        });
+      });
+      return;
+    }
+
+    /* --- 研究問題 --- */
+    if(b.t==='problem'){
+      const box=tEl.querySelector('#problemBox');
+      tEl.querySelector('[data-savebtn]').addEventListener('click',()=>{
+        S.problem=box.value;save();
+        if(box.value.trim().length>=15){toast('已儲存你的研究問題','📝');markSolved(pid,idx);}
+        else toast('再多寫一點，把三句都寫完','✏️');
+      });
+      return;
+    }
+
+    /* --- 平均數 --- */
+    if(b.t==='avg'){
+      tEl.querySelector('[data-calc]').addEventListener('click',()=>{
+        const nums=[...tEl.querySelectorAll('.num')].map(n=>parseFloat(n.value));
+        const out=tEl.querySelector('[data-out]');
+        if(nums.some(n=>!n||n<=0)){out.textContent='先把三位顧客的分鐘數都填上。';buzz();return}
+        const avg=(nums.reduce((a,b)=>a+b,0)/nums.length);
+        out.innerHTML=`平均用餐時間：<span style="font-size:24px;color:var(--green)">${avg.toFixed(1)}</span> 分鐘　
+          <span class="muted" style="font-weight:400">（在試算表輸入 <code>=AVERAGE(B2:B4)</code> 也會得到這個數字）</span>`;
+        pop();markSolved(pid,idx);
+      });
+      return;
+    }
+
+    /* --- 論文大綱 --- */
+    if(b.t==='outline'){
+      const ins=[...tEl.querySelectorAll('[data-o]')];
+      tEl.querySelector('[data-osave]').addEventListener('click',()=>{
+        const o={};ins.forEach(i=>{o[i.getAttribute('data-o')]=i.value});
+        S.outline=o;save();
+        const filled=ins.filter(i=>i.value.trim().length>1).length;
+        if(filled>=4){toast('大綱已儲存，論文有骨幹了','📚');markSolved(pid,idx);}
+        else toast('已儲存。再填多幾格，骨幹會更清楚','✏️');
+      });
+      tEl.querySelector('[data-oprint]').addEventListener('click',()=>window.print());
+      return;
+    }
+  });
+
+  /* --- 證書按鈕 --- */
+  const certName=root.querySelector('#certName');
+  if(certName){certName.addEventListener('input',e=>{S.name=e.target.value;save()});}
+  root.querySelectorAll('[data-print]').forEach(x=>x.addEventListener('click',()=>window.print()));
+  root.querySelectorAll('[data-reset-all]').forEach(x=>x.addEventListener('click',()=>{
+    if(confirm('確定要清除所有進度，重新開始嗎？')){
+      Object.keys(S).forEach(k=>{});
+      localStorage.removeItem(LS_KEY);
+      location.reload();
+    }
+  }));
+}
+
+/* ===== 語音與朗讀設定 ===== */
+document.getElementById('ttsToggle').addEventListener('click',function(){
+  S.tts=!S.tts;save();
+  this.classList.toggle('active',S.tts);
+  this.textContent=S.tts?'🔊 朗讀':'🔇 朗讀';
+  if(!S.tts)speechSynthesis.cancel();
+  toast(S.tts?'已開啟語音朗讀':'已關閉語音朗讀，可隨時再開',S.tts?'🔊':'🔇');
+});
+document.getElementById('slowToggle').addEventListener('click',function(){
+  S.slow=!S.slow;save();
+  this.classList.toggle('active',S.slow);
+  toast(S.slow?'已切換慢速朗讀':'已切換正常速度','🐢');
+});
+function syncTools(){
+  const t=document.getElementById('ttsToggle');
+  t.classList.toggle('active',S.tts);t.textContent=S.tts?'🔊 朗讀':'🔇 朗讀';
+  document.getElementById('slowToggle').classList.toggle('active',S.slow);
+}
+
+/* ===== 啟動 ===== */
+window.addEventListener('hashchange',render);
+buildNav();
+syncTools();
+render();
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')speechSynthesis.cancel(); });
+</script>
+
+</body>
+</html>
